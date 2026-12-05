@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import api, { pesanError } from '../../lib/api'
 import { petaGalat } from '../../lib/validasi'
 import { useAdminPage, useAksiAdmin } from '../../hooks/useAdminPage'
-import { inisial } from '../../lib/format'
+import { inisial, tanggalPendek } from '../../lib/format'
 import KerangkaAdmin from '../../components/KerangkaAdmin'
 import Modal from '../../components/Modal'
 import Icon from '../../components/Icon'
@@ -237,7 +237,7 @@ export default function KelolaAdmin() {
                   </Sel>
 
                   <Sel className="text-[var(--c-text-muted)] whitespace-nowrap">
-                    {a.dibuat ? new Date(a.dibuat).toLocaleDateString('id-ID') : '-'}
+                    {tanggalPendek(a.dibuat)}
                   </Sel>
 
                   <Sel>

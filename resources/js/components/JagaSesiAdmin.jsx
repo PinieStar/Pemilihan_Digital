@@ -10,7 +10,7 @@ import Icon from './Icon'
  * Auto-logout admin karena idle — padanan komponen Blade <x-sesi-admin>.
  *
  * Bedanya dari JagaSesi (dipakai layar pemilih):
- * - Durasi idle lebih longgar (config voting.admin_idle_timeout, default 15 menit).
+ * - Durasi idle lebih longgar (config voting.admin_idle_timeout, default 10 menit).
  * - Peringatan muncul 1 menit sebelum keluar.
  * - Hanya admin yang logout; sesi pemilih tidak disentuh.
  *
@@ -33,7 +33,7 @@ export default function JagaSesiAdmin({ children, abaiIdle = false }) {
   const [sisa, setSisa] = useState(null)
   const refs = useRef({ aktif: Date.now(), keluar: false })
 
-  const idleMs = (config?.admin_idle_timeout ?? 900) * 1000
+  const idleMs = (config?.admin_idle_timeout ?? 600) * 1000
   // Peringatan maksimal 1 menit, dan harus lebih kecil dari total idle.
   const warnMs = Math.min((config?.admin_idle_warning ?? 60) * 1000, idleMs - 1000)
 

@@ -10,10 +10,10 @@
 return [
 
     // Berapa detik tanpa aktivitas sebelum pemilih otomatis di-logout.
-    'idle_timeout' => (int) env('VOTING_IDLE_TIMEOUT', 180),
+    'idle_timeout' => (int) env('VOTING_IDLE_TIMEOUT', 600),
 
     // Peringatan "sesi akan berakhir" muncul sekian detik sebelum logout.
-    'idle_warning' => (int) env('VOTING_IDLE_WARNING', 30),
+    'idle_warning' => (int) env('VOTING_IDLE_WARNING', 60),
 
     // Toleransi tambahan di sisi server (detik). Timer browser yang utama;
     // server hanya cadangan (mis. browser ditutup / JS mati).
@@ -36,7 +36,7 @@ return [
     | meninggalkannya. Default lebih longgar dari pemilih.
     */
 
-    // Detik tanpa aktivitas sebelum admin otomatis di-logout (default 15 menit).
+    // Detik tanpa aktivitas sebelum admin otomatis di-logout (default 10 menit).
     'admin_idle_timeout' => (int) env('ADMIN_IDLE_TIMEOUT', 600),
 
     // Peringatan "sesi akan berakhir" muncul sekian detik sebelumnya.

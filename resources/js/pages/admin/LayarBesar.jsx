@@ -2,7 +2,7 @@ import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRe
 import { usePage } from '@inertiajs/react'
 import { useNavigate } from '../../lib/navigasi'
 import api from '../../lib/api'
-import { angka, nomorUrut, persen, warnaKandidat, warnaKandidatHal } from '../../lib/format'
+import { angka, nomorUrut, persen, tanggalLengkap, warnaKandidat, warnaKandidatHal } from '../../lib/format'
 import Icon from '../../components/Icon'
 import Chart from 'react-apexcharts'
 import { Lencana, Spinner } from '../../components/UI'
@@ -602,12 +602,9 @@ function JamDigital() {
   }, [])
 
   const waktu = sekarang.toLocaleTimeString('id-ID', { hour12: false })
-  const tanggal = sekarang.toLocaleDateString('id-ID', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+  // Nama hari/bulan memakai daftar Indonesia di lib/format, bukan Intl.
+  // Data locale browser bisa saja tidak lengkap sehingga jatuh ke "December".
+  const tanggal = tanggalLengkap(sekarang)
 
   return (
     <div className="lb-glass-sm shrink-0 rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 text-right leading-none">

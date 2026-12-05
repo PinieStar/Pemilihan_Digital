@@ -36,8 +36,8 @@ export default function JagaSesi({ children, aktif = true }) {
     keluar: false,
   })
 
-  const idleMs = (config?.idle_timeout ?? 180) * 1000
-  const warnMs = (config?.idle_warning ?? 30) * 1000
+  const idleMs = (config?.idle_timeout ?? 600) * 1000
+  const warnMs = (config?.idle_warning ?? 60) * 1000
   const pingEvery = 30 * 1000
 
   const keLogin = useCallback(

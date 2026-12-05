@@ -144,7 +144,7 @@ export default function Login() {
             )}
 
             <form onSubmit={kirim} noValidate>
-              <label htmlFor="nis" className="block text-[13px] font-semibold text-[var(--c-text)] mb-1.5">
+              <label htmlFor="nis" className="block text-[14px] font-semibold text-[var(--c-text)] mb-1.5">
                 NIS
               </label>
               <div className="relative">
@@ -174,9 +174,9 @@ export default function Login() {
 
               <label
                 htmlFor="password"
-                className="block text-[13px] font-semibold text-[var(--c-text)] mt-4 mb-1.5"
+                className="block text-[14px] font-semibold text-[var(--c-text)] mt-4 mb-1.5"
               >
-                Kode Akses
+                Password
               </label>
               <div className="relative">
                 <input
@@ -187,7 +187,7 @@ export default function Login() {
                   disabled={!siap}
                   value={data.password}
                   onChange={(e) => setData('password', e.target.value)}
-                  placeholder="Masukkan kode akses Anda"
+                  placeholder="Masukkan Password Anda"
                   className="w-full pl-11 pr-11 py-2.5 rounded-xl bg-[var(--c-bg-page)]
                     text-[var(--c-text)] placeholder:text-[var(--c-text-muted)]
                     border-2 border-[var(--c-border)] focus:border-[var(--c-primary)]

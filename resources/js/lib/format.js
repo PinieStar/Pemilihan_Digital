@@ -73,9 +73,17 @@ export function jamMenit(d) {
  * negatif (seperti WIB = UTC+7 tidak, tapi mis.nya UTC-5) bisa bergeser sehari.
  */
 function parseTanggal(iso) {
-  const bagian = String(iso).split('-').map(Number)
+  if (iso instanceof Date) {
+    return Number.isNaN(iso.getTime()) ? null : iso
+  }
+
+  // Ambil bagian tanggalnya saja; nilai dari API sering berbentuk ISO
+  // lengkap ("2026-12-02T10:30:00+07:00"), bukan sekadar "2026-12-02".
+  const bagian = String(iso).slice(0, 10).split('-').map(Number)
   if (bagian.length < 3 || bagian.some(Number.isNaN)) return null
-  return new Date(bagian[0], bagian[1] - 1, bagian[2])
+
+  const d = new Date(bagian[0], bagian[1] - 1, bagian[2])
+  return Number.isNaN(d.getTime()) ? null : d
 }
 
 /*
