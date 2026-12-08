@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\DB;
  * Semua perhitungan dipindahkan ke sini supaya React cukup merender angka,
  * bukan menghitung ulang logika bisnis di browser.
  *
- * Tiga blok tambahan untuk dasbor:
+ * Tiga blok tambahan untuk dashboard:
  * - `live`      : berapa pemilih yang sedang memilih, dan apakah ada NIS
  *                 yang login di lebih dari satu komputer (indikator risiko).
  * - `kesehatan` : kapan backup terakhir, apakah jadwal backup hidup.

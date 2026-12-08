@@ -58,6 +58,6 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return redirect('/login')
-                ->with('error', 'Sesi Anda telah berakhir. Silakan login kembali.');
+                ->with('error', 'Sesi Anda berakhir. Silakan masuk kembali.');
         });
     })->create();

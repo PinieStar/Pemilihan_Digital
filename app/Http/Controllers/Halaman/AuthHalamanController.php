@@ -49,7 +49,7 @@ class AuthHalamanController extends Controller
 
         // Salah password / terkunci sementara: tampilkan sebagai galat form.
         return redirect('/login')
-            ->withErrors(['nis' => $data['pesan'] ?? 'Login gagal. Silakan coba lagi.'])
+            ->withErrors(['nis' => $data['pesan'] ?? 'Masuk gagal. Silakan coba lagi.'])
             ->withInput($request->only('nis'));
     }
 }

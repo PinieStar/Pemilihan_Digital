@@ -199,7 +199,7 @@ function Pengumuman() {
           </span>
           <div className="min-w-0 pt-0.5">
             <p className="text-base sm:text-lg font-bold leading-snug">
-              Pemungutan suara sedang dijeda.
+              Pemungutan suara sedang dijeda oleh panitia.
             </p>
             {status.jeda_alasan && (
               <p className="mt-1 text-sm sm:text-base leading-relaxed">{status.jeda_alasan}</p>

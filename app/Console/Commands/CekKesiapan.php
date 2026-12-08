@@ -176,9 +176,9 @@ class CekKesiapan extends Command
         }
 
         $this->catat(
-            File::exists(public_path('E-Vote.png')) ? 'OK' : 'PERIKSA',
+            File::exists(public_path('favicon.svg')) ? 'OK' : 'PERIKSA',
             'Favicon',
-            File::exists(public_path('E-Vote.png')) ? 'public/E-Vote.png tersedia' : 'public/E-Vote.png tidak ditemukan'
+            File::exists(public_path('favicon.svg')) ? 'public/favicon.svg tersedia' : 'public/favicon.svg tidak ditemukan'
         );
     }
 

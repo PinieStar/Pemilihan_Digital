@@ -74,7 +74,7 @@ export default function JagaSesi({ children, aktif = true }) {
     } catch (e) {
       // 401/419 dari server = sesi tidak berlaku lagi.
       if (sesiHabis(e)) {
-        keLogin('Sesi Anda telah berakhir. Silakan login kembali.')
+        keLogin('Sesi Anda berakhir. Silakan masuk kembali.')
       }
       // Error jaringan lain: biarkan, timer browser tetap yang memutuskan.
     }
@@ -95,7 +95,7 @@ export default function JagaSesi({ children, aktif = true }) {
       const sisaMs = idleMs - diam
 
       if (sisaMs <= 0) {
-        keLogin('Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.')
+        keLogin('Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.')
         return
       }
 
@@ -146,7 +146,7 @@ export default function JagaSesi({ children, aktif = true }) {
       <Modal
         buka={sisa !== null}
         onTutup={() => {}}
-        judul="Masih di sana?"
+        judul="Masih di Sana?"
         lebar="max-w-md"
         aksi={
           <Tombol
@@ -156,7 +156,7 @@ export default function JagaSesi({ children, aktif = true }) {
               setSisa(null)
             }}
           >
-            Saya masih di sini
+            Saya Masih di Sini
           </Tombol>
         }
       >
@@ -165,9 +165,12 @@ export default function JagaSesi({ children, aktif = true }) {
             <Icon name="clock" className="w-8 h-8 text-amber-500" />
           </div>
           <p className="text-[var(--c-text-muted)] mb-1">
-            Tidak ada aktivitas. Anda akan otomatis keluar dalam
+            Tidak ada aktivitas. Anda akan keluar otomatis dalam
           </p>
-          <p className="text-5xl font-extrabold text-amber-500 my-3 tabular-nums">{sisa ?? 0}</p>
+          <p className="text-5xl font-extrabold text-amber-500 my-3 tabular-nums">
+            {sisa ?? 0}
+            <span className="text-lg font-semibold text-[var(--c-text-muted)]"> detik</span>
+          </p>
           <p className="text-xs text-[var(--c-text-muted)]">
             Ini demi keamanan, agar komputer lab tidak bisa dipakai orang berikutnya.
           </p>

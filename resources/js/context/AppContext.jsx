@@ -122,7 +122,7 @@ export function AppProvider({ children }) {
   const keluar = useCallback(() => {}, [])
 
   const tandaiSesiHabis = useCallback((pesan) => {
-    pesanSesiTerakhir = pesan || 'Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.'
+    pesanSesiTerakhir = pesan || 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.'
     setPesanSesiHabis(pesanSesiTerakhir)
   }, [])
 

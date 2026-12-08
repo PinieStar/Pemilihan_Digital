@@ -139,7 +139,7 @@ export default function Dashboard() {
 
   if (memuat && !data) {
     return (
-      <KerangkaAdmin judul="Dasbor">
+      <KerangkaAdmin judul="Dashboard">
         <Memuat kartu />
       </KerangkaAdmin>
     )
@@ -147,7 +147,7 @@ export default function Dashboard() {
 
   if (!data) {
     return (
-      <KerangkaAdmin judul="Dasbor">
+      <KerangkaAdmin judul="Dashboard">
         <Kartu className="p-10 text-center text-[var(--c-text-muted)]">
           Gagal memuat dashboard.
         </Kartu>
@@ -171,7 +171,7 @@ export default function Dashboard() {
     : 0
 
   return (
-    <KerangkaAdmin judul="Dasbor">
+    <KerangkaAdmin judul="Dashboard">
       <div className="space-y-6">
         {/* ================= HERO / BAR STATUS LIVE ================= */}
         <Hero className="animate-fade-in">

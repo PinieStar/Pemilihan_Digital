@@ -18,7 +18,7 @@ class TemplateAnggotaExport implements WithMultipleSheets
                     ['nama', 'Ya', 'Nama lengkap pemilih, minimal 3 karakter.', 'Andi Pratama'],
                     ['nis', 'Ya', 'Nomor induk siswa, harus unik. Kolom ini berformat teks agar titik dan angka nol di depan tidak hilang.', '12.3456'],
                     ['kelas', 'Tidak', 'Nama kelas. Bila "Kelas tujuan" dipilih saat impor, isian ini diabaikan.', 'XII RPL 1'],
-                    ['kode_kartu', 'Tidak', 'Kode login yang dicetak di kartu pemilih. Kosongkan agar dibuat otomatis. Judul lama "password" tetap terbaca.', 'K7M2QX'],
+                    ['kode_kartu', 'Tidak', 'Kode kartu yang dicetak di kartu pemilih. Kosongkan agar dibuat otomatis. Judul lama "password" tetap terbaca.', 'K7M2QX'],
                 ],
                 [
                     'Hapus baris contoh di sheet Data sebelum mengunggah.',

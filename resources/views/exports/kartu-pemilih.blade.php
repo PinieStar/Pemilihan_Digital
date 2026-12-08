@@ -63,7 +63,7 @@
                                         <p class="kelas">Kelas {{ $orang->kelas ?: '-' }}</p>
                                         <table class="data">
                                             <tr><td class="k">NIS</td><td class="v">: {{ $orang->nis }}</td></tr>
-                                            <tr><td class="k">Password</td><td class="v">: {{ $orang->kode ?? '(belum ada, acak ulang)' }}</td></tr>
+                                            <tr><td class="k">Kode Kartu</td><td class="v">: {{ $orang->kode ?? '(belum ada, acak ulang)' }}</td></tr>
                                         </table>
                                         <p class="catatan">{{ $sekolah }}. Jangan bagikan kartu ini ke orang lain.</p>
                                     </div>

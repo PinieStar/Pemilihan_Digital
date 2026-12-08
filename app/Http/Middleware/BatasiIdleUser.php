@@ -29,7 +29,7 @@ class BatasiIdleUser
             $request->session()->regenerateToken();
 
             return redirect('/login')
-                ->with('error', 'Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.');
+                ->with('error', 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.');
         }
 
         $request->session()->put(self::KUNCI, time());

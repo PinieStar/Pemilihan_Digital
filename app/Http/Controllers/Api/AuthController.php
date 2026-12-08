@@ -61,8 +61,8 @@ class AuthController extends Controller
             'nis'      => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'nis.required'      => 'NIS wajib diisi',
-            'password.required' => 'Password wajib diisi',
+            'nis.required'      => 'NIS atau email wajib diisi',
+            'password.required' => 'Kode kartu atau password wajib diisi',
         ]);
 
         $identitas = (string) $data['nis'];
@@ -72,7 +72,7 @@ class AuthController extends Controller
             $sisa = RateLimiter::availableIn($kunci);
 
             return response()->json([
-                'pesan' => "Terlalu banyak percobaan login. Coba lagi dalam {$sisa} detik.",
+                'pesan' => "Terlalu banyak percobaan masuk. Coba lagi dalam {$sisa} detik.",
                 'kode'  => 'terkunci',
                 'sisa'  => $sisa,
             ], 429);
@@ -135,7 +135,7 @@ class AuthController extends Controller
             RateLimiter::hit($kunci, self::LAMA_KUNCI);
 
             return response()->json([
-                'pesan' => 'NIS atau password salah.',
+                'pesan' => 'NIS atau kode kartu salah.',
                 'kode'  => 'salah',
             ], 401);
         }
@@ -214,7 +214,7 @@ class AuthController extends Controller
                 'role'     => null,
                 'user'     => null,
                 'kode'     => 'sesi_habis',
-                'pesan'    => 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan login kembali.',
+                'pesan'    => 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.',
             ]);
         }
 

@@ -70,8 +70,8 @@ class BatasiIdleAdmin
     public static function pesan(?string $alasan): string
     {
         return $alasan === 'umur'
-            ? 'Sesi admin sudah berakhir (umur sesi maksimum tercapai). Silakan login kembali.'
-            : 'Sesi admin berakhir karena tidak ada aktivitas. Silakan login kembali.';
+            ? 'Sesi admin sudah berakhir (umur sesi maksimum tercapai). Silakan masuk kembali.'
+            : 'Sesi admin berakhir karena tidak ada aktivitas. Silakan masuk kembali.';
     }
 
     /**

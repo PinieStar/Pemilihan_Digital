@@ -80,7 +80,7 @@ export default function JagaSesiAdmin({ children, abaiIdle = false }) {
       const sisaMs = idleMs - diam
 
       if (sisaMs <= 0) {
-        keLogin('Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.')
+        keLogin('Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.')
         return
       }
 

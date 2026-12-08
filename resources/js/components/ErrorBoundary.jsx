@@ -74,7 +74,7 @@ export default class ErrorBoundary extends Component {
               href="/login"
               className="px-5 py-3 rounded-xl bg-[var(--c-bg-page)] border border-[var(--c-border)] text-[var(--c-text)] font-semibold transition"
             >
-              Ke Halaman Login
+              Ke Halaman Masuk
             </a>
           </div>
         </div>

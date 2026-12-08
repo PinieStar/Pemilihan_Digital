@@ -7,7 +7,7 @@ import { useStatusPemilih } from '../lib/statusPemilih'
 import Kerangka from '../components/Kerangka'
 import Modal from '../components/Modal'
 import Icon from '../components/Icon'
-import { Kartu, Kerangka as KerangkaUi, Tombol, Peringatan, Lencana } from '../components/UI'
+import { Kartu, Kerangka as KerangkaUi, Tombol, Peringatan, Lencana, LabelKecil } from '../components/UI'
 
 /*
  * Halaman pilih kandidat — padanan Livewire\User\LihatKandidat.
@@ -66,7 +66,7 @@ export default function LihatKandidat() {
   const bukaKonfirmasi = useCallback(
     (kandidat) => {
       if (data?.sudah_memilih) {
-        notifikasi('Anda sudah memilih di pemilihan ini!', 'bahaya')
+        notifikasi('Anda sudah memilih di pemilihan ini.', 'bahaya')
         return
       }
       if (jeda || data?.dijeda) {
@@ -94,7 +94,7 @@ export default function LihatKandidat() {
       if (statusError(err) === 409 && kode === 'sudah_memilih') {
         setKonfirmasi(false)
         await muatUlang()
-        notifikasi('Anda sudah memilih di pemilihan ini!', 'bahaya')
+        notifikasi('Anda sudah memilih di pemilihan ini.', 'bahaya')
         return
       }
 
@@ -131,7 +131,7 @@ export default function LihatKandidat() {
           className="inline-flex items-center gap-2 text-sm text-[var(--c-text-muted)] transition hover:text-[var(--c-primary)]"
         >
           <Icon name="home2" className="h-4 w-4" />
-          Daftar pemilihan
+          Daftar Pemilihan
         </Link>
 
         {memuat && !data && <KerangkaKandidat />}
@@ -144,7 +144,7 @@ export default function LihatKandidat() {
               onClick={muatUlang}
               className="mt-2 block text-sm font-semibold underline hover:no-underline"
             >
-              Coba lagi
+              Coba Lagi
             </button>
           </Peringatan>
         )}
@@ -179,14 +179,14 @@ export default function LihatKandidat() {
             {/* Status */}
             {sudah && (
               <Peringatan warna="sukses" ikon={<Icon name="check-circle" className="h-6 w-6" />}>
-                <b>Anda sudah memilih di pemilihan ini.</b> Pilihan bersifat final dan tidak dapat
-                diubah.
+                <b>Anda sudah memilih di pemilihan ini.</b> Pilihan Anda bersifat final dan tidak
+                dapat diubah.
               </Peringatan>
             )}
 
             {(jeda || data.dijeda) && !sudah && (
               <Peringatan warna="bahaya" ikon={<Icon name="pause" className="h-6 w-6" />}>
-                <b>Pemungutan suara sedang dijeda panitia.</b>
+                <b>Pemungutan suara sedang dijeda oleh panitia.</b>
                 {alasanJeda && <span> {alasanJeda}</span>}
               </Peringatan>
             )}
@@ -229,8 +229,8 @@ export default function LihatKandidat() {
       <Modal
         buka={konfirmasi}
         onTutup={() => !mengirim && setKonfirmasi(false)}
-        judul="Konfirmasi pilihan"
-        deskripsi="Pastikan Anda yakin. Pilihan tidak dapat diubah."
+        judul="Konfirmasi Pilihan"
+        deskripsi="Periksa kembali pilihan Anda sebelum mengirim suara."
         aksi={
           <>
             <Tombol
@@ -239,7 +239,7 @@ export default function LihatKandidat() {
               disabled={mengirim}
               className="w-full sm:w-auto"
             >
-              Ganti pilihan
+              Batal
             </Tombol>
             <Tombol
               varian="sukses"
@@ -248,26 +248,43 @@ export default function LihatKandidat() {
               disabled={mengirim}
               className="w-full sm:w-auto"
             >
-              {mengirim ? 'Menyimpan...' : 'Ya, saya pilih'}
+              {!mengirim && <Icon name="check-circle" className="h-4 w-4" />}
+              {mengirim ? 'Mengirim...' : 'Kirim Suara'}
             </Tombol>
           </>
         }
       >
         {dipilih && (
           <div className="space-y-4">
-            <div className="flex items-center gap-4 rounded-2xl border border-[var(--c-border)] bg-[var(--c-bg-page)] p-4">
-              <FotoKandidat kandidat={dipilih} className="h-16 w-16 rounded-xl" />
-              <div className="min-w-0">
-                <Lencana warna="informasi">Nomor urut {nomorUrut(dipilih.nomor_urut)}</Lencana>
-                <p className="mt-1 truncate text-xl font-bold leading-snug text-[var(--c-text)]">
-                  {dipilih.nama_kandidat}
+            {data?.pemilihan?.nama && (
+              <div>
+                <LabelKecil>Pemilihan</LabelKecil>
+                <p className="mt-1 text-[15px] font-semibold leading-snug text-[var(--c-text)]">
+                  {data.pemilihan.nama}
                 </p>
+              </div>
+            )}
+
+            <div className="rounded-2xl border border-[var(--c-border)] bg-[var(--c-bg-page)] p-4">
+              <LabelKecil>Kandidat Pilihan Anda</LabelKecil>
+              <div className="mt-3 flex items-center gap-4">
+                <div className="relative shrink-0">
+                  <FotoKandidat kandidat={dipilih} className="h-20 w-20 rounded-2xl" />
+                  <span className="absolute -bottom-1.5 -right-1.5 grid h-7 w-7 place-items-center rounded-full bg-[var(--c-emerald)] text-white shadow-md ring-2 ring-[var(--c-bg-surface)]">
+                    <Icon name="check" className="h-4 w-4" />
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <Lencana warna="informasi">Nomor Urut {nomorUrut(dipilih.nomor_urut)}</Lencana>
+                  <p className="mt-1.5 uppercase break-words text-xl font-bold leading-snug text-[var(--c-text)]">
+                    {dipilih.nama_kandidat}
+                  </p>
+                </div>
               </div>
             </div>
 
             <Peringatan warna="peringatan" ikon={<Icon name="warning" className="h-6 w-6" />}>
-              <b>Tidak bisa dibatalkan.</b> Suara Anda langsung tercatat secara anonim dan
-              menjadi final.
+              <b>Pilihan Anda bersifat final dan tidak dapat diubah.</b> Suara Anda bersifat rahasia.
             </Peringatan>
           </div>
         )}
@@ -341,7 +358,7 @@ function KartuKandidat({ kandidat: k, onPilih, nonaktif, className = '' }) {
           aria-label={`Pilih ${k.nama_kandidat}`}
         >
           <Icon name="check-circle" className="h-5 w-5" />
-          Pilih kandidat ini
+          Pilih Kandidat Ini
         </Tombol>
       </div>
     </Kartu>

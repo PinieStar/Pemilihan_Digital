@@ -171,7 +171,7 @@ class PemilihController extends Controller
 
         if ($pemilih->sudahMemilih($pemilihan->id)) {
             return response()->json([
-                'pesan'         => 'Anda sudah memilih di pemilihan ini!',
+                'pesan'         => 'Anda sudah memilih di pemilihan ini.',
                 'kode'          => 'sudah_memilih',
                 'sudah_memilih' => true,
             ], 409);
@@ -241,7 +241,7 @@ class PemilihController extends Controller
             // bukan error 500.
             if ($pemilih->sudahMemilih($pemilihan->id)) {
                 return response()->json([
-                    'pesan'         => 'Anda sudah memilih di pemilihan ini!',
+                    'pesan'         => 'Anda sudah memilih di pemilihan ini.',
                     'kode'          => 'sudah_memilih',
                     'sudah_memilih' => true,
                 ], 409);
@@ -279,6 +279,6 @@ class PemilihController extends Controller
     private function pemilih(): \App\Models\Pemilih
     {
         return Auth::guard('pemilih')->user()
-            ?? abort(401, 'Silakan login kembali.');
+            ?? abort(401, 'Silakan masuk kembali.');
     }
 }

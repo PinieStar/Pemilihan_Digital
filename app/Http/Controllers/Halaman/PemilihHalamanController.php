@@ -64,7 +64,7 @@ class PemilihHalamanController extends Controller
 
         // Sudah memilih / jeda / kandidat salah: kembali dengan pesan.
         return redirect("/user/pemilihan/{$pemilihan}/kandidat")
-            ->with('error', $data['pesan'] ?? 'Suara gagal disimpan.');
+            ->with('error', $data['pesan'] ?? 'Pilihan gagal disimpan.');
     }
 
     public function setelahMemilih(): Halaman

@@ -61,7 +61,7 @@ export default function TerimaKasih() {
             <div className="py-12 flex flex-col items-center gap-4" role="status" aria-live="polite">
               <Spinner className="w-9 h-9 text-[var(--c-primary)]" />
               <p className="text-[15px] text-[var(--c-text-muted)] flex items-center gap-1">
-                Memuat hasil suara
+                Menyiapkan halaman
                 <Titik />
               </p>
               <div className="baris-muat h-1 w-28 rounded-full" />
@@ -76,33 +76,34 @@ export default function TerimaKasih() {
                 Terima Kasih!
               </h1>
               <p className="text-[15px] leading-relaxed text-[var(--c-text-muted)] mb-2">
-                Pilihan Anda telah tercatat.
+                Pilihan Anda sudah tercatat dan tidak dapat diubah.
               </p>
               <p className="text-[15px] leading-relaxed text-[var(--c-text-muted)]">
-                Suara Anda bersifat rahasia dan tidak dapat diubah.
+                Suara Anda bersifat rahasia.
               </p>
 
               {masihAda ? (
                 <div className="mt-6 pt-6 border-t border-[var(--c-border)]">
                   <p className="text-[15px] leading-relaxed text-[var(--c-text)] mb-4">
-                    Anda masih punya pemilihan lain yang belum dipilih. Silakan lanjutkan.
+                    Masih ada pemilihan lain yang belum Anda pilih. Silakan lanjutkan.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Tombol ukuran="besar" onClick={() => navigate('/user/pemilihan')}>
-                      Lanjut Memilih
+                      Lanjutkan Memilih
                     </Tombol>
                     <Tombol varian="sekunder" ukuran="besar" onClick={keLogin}>
-                      Selesai & Keluar
+                      Selesai dan Keluar
                     </Tombol>
                   </div>
                 </div>
               ) : (
                 <div className="mt-6 pt-6 border-t border-[var(--c-border)]">
                   <p className="text-[15px] leading-relaxed text-[var(--c-text-muted)] mb-4">
-                    Seluruh pilihan Anda sudah lengkap. Anda akan keluar otomatis dalam
+                    Semua pemilihan sudah Anda pilih. Anda akan keluar otomatis dalam
                   </p>
                   <p className="text-5xl font-extrabold text-[var(--c-primary)] tabular-nums mb-6">
                     {Math.max(0, sisa ?? 0)}
+                    <span className="text-lg font-semibold text-[var(--c-text-muted)]"> detik</span>
                   </p>
                   <Tombol ukuran="besar" onClick={keLogin}>
                     Keluar Sekarang

@@ -257,7 +257,7 @@ class Pemilihan extends Model
         if (static::sedangDijeda()) {
             $alasan = \App\Models\Pengaturan::baca(\App\Models\Pengaturan::JEDA_ALASAN);
 
-            return 'Pemungutan suara sedang dijeda sementara oleh panitia'
+            return 'Pemungutan suara sedang dijeda oleh panitia'
                 . ($alasan ? ': ' . $alasan : '.')
                 . ' Silakan menunggu atau hubungi panitia.';
         }

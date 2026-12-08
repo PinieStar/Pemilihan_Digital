@@ -71,7 +71,7 @@ export default function DaftarPemilihan() {
               onClick={muatUlang}
               className="block mt-2 text-sm font-semibold underline hover:no-underline"
             >
-              Coba lagi
+              Coba Lagi
             </button>
           </Peringatan>
         )}
@@ -82,7 +82,7 @@ export default function DaftarPemilihan() {
 
             {dijeda && (
               <Peringatan warna="bahaya" ikon={<Icon name="pause" />}>
-                <b>Pemungutan suara sedang dijeda panitia.</b> Tombol memilih dinonaktifkan
+                <b>Pemungutan suara sedang dijeda oleh panitia.</b> Tombol memilih dinonaktifkan
                 sampai jeda dicabut.
               </Peringatan>
             )}
@@ -100,7 +100,7 @@ export default function DaftarPemilihan() {
                       Anda hanya bisa memilih <b>satu kali (1x)</b> untuk setiap
                       organisasi/ekstrakurikuler
                     </li>
-                    <li>Keputusan Anda bersifat final dan tidak dapat diubah</li>
+                    <li>Pilihan Anda bersifat final dan tidak dapat diubah</li>
                   </ul>
                 </div>
               </div>
@@ -143,7 +143,7 @@ export default function DaftarPemilihan() {
       <button
         type="button"
         onClick={() => setPanduan(true)}
-        title="Cara memilih"
+        title="Cara Memilih"
         className="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-[var(--c-primary)] text-white font-semibold shadow-2xl hover:bg-[var(--c-primary-hover)] hover:scale-105 transition"
       >
         <Icon name="help" className="w-5 h-5" />
@@ -161,15 +161,15 @@ function Sambutan({ nama, nis, kelas, jumlah }) {
       <div className="flex items-center justify-between flex-wrap gap-6">
         <div className="min-w-0">
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
-            Selamat memilih
+            Selamat Memilih
           </h1>
           <p className="text-white/90 text-lg font-medium truncate">{nama || '...'}</p>
           <p className="text-white/75 text-[15px] mt-1">
-            NIS : {nis || '...'}{kelas ? `, ${kelas}` : ''}
+            NIS: {nis || '...'}{kelas ? `, ${kelas}` : ''}
           </p>
         </div>
         <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4 sm:p-6 text-center w-full sm:w-auto shrink-0">
-          <p className="text-white text-[15px]">Pemilihan Tersedia</p>
+          <p className="text-white text-[15px]">Tersedia</p>
           <p className="text-4xl font-bold mt-1 tabular-nums">
             {jumlah === undefined ? '...' : jumlah}
           </p>
@@ -223,7 +223,7 @@ function KartuPemilihan({ data: p, dijeda, index }) {
     >
       <div className="flex flex-1 flex-col p-5">
         <span className="kasya-status-kaca" data-status={sudah ? 'selesai' : 'belum'}>
-          {sudah ? 'Sudah memilih' : 'Belum memilih'}
+          {sudah ? 'Sudah Memilih' : 'Belum Memilih'}
         </span>
 
         <h3 className="mt-3 text-[19px] font-bold leading-snug text-[var(--c-text)] line-clamp-2">
@@ -250,7 +250,7 @@ function KartuPemilihan({ data: p, dijeda, index }) {
             Kandidat
           </dt>
           <dd className="min-w-0 text-[var(--c-text)]">
-            <span className="font-semibold">{p.jumlah_kandidat}</span> orang
+            <span className="font-semibold">{p.jumlah_kandidat}</span> kandidat
           </dd>
         </dl>
 
@@ -258,7 +258,7 @@ function KartuPemilihan({ data: p, dijeda, index }) {
           {sudah ? (
             <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--c-emerald-teks)]">
               <Icon name="check-circle" className="w-4 h-4 shrink-0" />
-              Suara Anda sudah tercatat
+              Pilihan Anda sudah tercatat
             </p>
           ) : dijeda ? (
             <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--c-rose-teks)]">
@@ -270,7 +270,7 @@ function KartuPemilihan({ data: p, dijeda, index }) {
               to={`/user/pemilihan/${p.id}/kandidat`}
               className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--c-glass-aksi)] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--c-glass-aksi-hover)] active:scale-[0.99]"
             >
-              Mulai memilih
+              Mulai Memilih
               <Icon name="chevron-right" className="w-4 h-4" />
             </Link>
           )}
@@ -283,16 +283,16 @@ function KartuPemilihan({ data: p, dijeda, index }) {
 function ModalPanduan({ buka, onTutup }) {
   const langkah = [
     {
-      judul: 'Pilih pemilihan',
-      teks: 'Klik tombol "Mulai Memilih" pada pemilihan yang ingin Anda ikuti.',
+      judul: 'Pilih Pemilihan',
+      teks: 'Klik tombol "Mulai Memilih" pada pemilihan yang Anda ikuti.',
     },
     {
-      judul: 'Baca & pilih kandidat',
+      judul: 'Baca dan Pilih Kandidat',
       teks: 'Pelajari visi-misi setiap kandidat, lalu klik "Pilih Kandidat Ini" pada pilihan Anda.',
     },
     {
-      judul: 'Konfirmasi',
-      teks: 'Periksa lagi pilihan Anda, lalu klik "Ya, Saya Pilih Sekarang". Selesai!',
+      judul: 'Konfirmasi Pilihan',
+      teks: 'Periksa kembali pilihan Anda, lalu klik "Kirim Suara". Selesai!',
     },
   ]
 
@@ -304,7 +304,7 @@ function ModalPanduan({ buka, onTutup }) {
       deskripsi="Ikuti 3 langkah singkat berikut"
       aksi={
         <Tombol className="w-full sm:w-auto" onClick={onTutup}>
-          Saya Mengerti, Mulai Memilih
+          Saya Mengerti
         </Tombol>
       }
     >
@@ -322,7 +322,7 @@ function ModalPanduan({ buka, onTutup }) {
         ))}
 
         <Peringatan warna="peringatan" ikon={<Icon name="warning" className="w-6 h-6" />}>
-          <b>Penting:</b> Pilihan bersifat final dan tidak bisa diubah. Suara Anda dirahasiakan.
+          <b>Penting:</b> Pilihan Anda bersifat final dan tidak dapat diubah. Suara Anda bersifat rahasia.
           Jika tidak ada aktivitas, Anda akan otomatis keluar demi keamanan.
         </Peringatan>
       </div>

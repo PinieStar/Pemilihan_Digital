@@ -82,7 +82,7 @@ const LENCANA = {
   Nonaktif: { label: 'Nonaktif', warna: 'netral', ikon: 'pause' },
 }
 
-const DETIK_PER_SLIDE = 20
+const DETIK_PER_SLIDE = 10
 const JEDA_REFRESH_DETIK = 5 * 60
 const MS_KELUAR = 380
 
@@ -259,6 +259,17 @@ body:has(.lb-outdoor) { background-color: #e3eaf5; }
   from { opacity: 0; transform: translateY(8px) }
   to   { opacity: 1; transform: none }
 }
+/* Panel kiri dan kanan masuk dari arah masing-masing, sedikit melebar dari
+   tengah layar. Bedanya hanya 14px supaya tidak terasa seperti slide bergeser,
+   tetapi cukup untuk memperlihatkan bahwa tiap bagian punya gilirannya. */
+@keyframes lb-dari-kiri {
+  from { opacity: 0; transform: translate3d(-0.85rem, 0.5rem, 0) }
+  to   { opacity: 1; transform: none }
+}
+@keyframes lb-dari-kanan {
+  from { opacity: 0; transform: translate3d(0.85rem, 0.5rem, 0) }
+  to   { opacity: 1; transform: none }
+}
 @keyframes lb-isi    { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @keyframes lb-jalan  { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 
@@ -266,8 +277,17 @@ body:has(.lb-outdoor) { background-color: #e3eaf5; }
    pembungkus slide. Opacity pada leluhur membuat backdrop root baru sehingga
    kaca kehilangan latar selama animasi lalu "meletup" saat selesai.
    Animasi masuk memakai fill-mode "backwards" supaya tidak ada nilai
-   keyframe yang tertahan sesudahnya. */
-.lb-masuk-on  .lb-panel { animation: lb-masuk .6s cubic-bezier(.16,1,.3,1) backwards }
+   keyframe yang tertahan sesudahnya.
+
+   Setiap bagian masuk berurutan lewat --d: judul header, panel kiri, panel
+   kanan, lalu baris kandidat. Animasi keluar tetap serentak karena hanya
+   bertahan MS_KELUAR sebelum slide berikutnya dipasang. */
+.lb-masuk-on  .lb-panel {
+  animation: lb-masuk .6s cubic-bezier(.16,1,.3,1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.lb-masuk-on .lb-panel-kiri  { animation-name: lb-dari-kiri }
+.lb-masuk-on .lb-panel-kanan { animation-name: lb-dari-kanan }
 .lb-keluar-on .lb-panel { animation: lb-keluar .4s cubic-bezier(.7,0,.84,0) forwards }
 .lb-baris-masuk { animation: lb-baris-masuk .55s cubic-bezier(.16,1,.3,1) backwards; animation-delay: var(--d, 0ms) }
 .lb-isi    { transform-origin: left center; animation: lb-isi .9s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d, 0ms) }
@@ -389,7 +409,10 @@ function LayarBesarIsi() {
   const [data, setData] = useState(dataAwal)
   const [galat, setGalat] = useState(null)
   const [memuat, setMemuat] = useState(!dataAwal)
-  const [slide, setSlide] = useState(null)
+  /* Mulai dari slide pertama, sama dengan indeks awal Carousel. Tanpa ini
+     header sempat menampilkan judul umum "Perolehan Suara" lalu beranimasi
+     lagi ke judul pemilihan pada frame berikutnya. */
+  const [slide, setSlide] = useState(() => dataAwal?.data?.[0] ?? null)
 
   useEffect(() => {
     document.title = `Layar Besar | ${judulAplikasi}`
@@ -554,8 +577,11 @@ function Carousel({ daftar, stempel, onSlide, terkunci = [] }) {
     const adaTerkunci = terkunci.length > 0
 
     return (
-      <div className="flex-1 grid place-items-center text-center">
-        <div className="lb-glass max-w-xl px-10 py-10 rounded-[1.25rem]">
+      <div className="lb-masuk-on flex-1 grid place-items-center text-center">
+        <div
+          key={adaTerkunci ? 'terkunci' : 'kosong'}
+          className="lb-glass lb-panel max-w-xl px-10 py-10 rounded-[1.25rem]"
+        >
           <Icon
             name={adaTerkunci ? 'lock' : 'inbox'}
             className="w-12 h-12 mx-auto mb-3 text-[var(--c-text-muted)]"
@@ -591,7 +617,7 @@ function Carousel({ daftar, stempel, onSlide, terkunci = [] }) {
       >
         <BadanPemilihan p={p} />
       </div>
-      <BilahGanti jml={jml} index={index} />
+      <BilahGanti key={index} jml={jml} index={index} />
     </div>
   )
 }
@@ -600,7 +626,11 @@ function Carousel({ daftar, stempel, onSlide, terkunci = [] }) {
 function BilahGanti({ jml, index }) {
   if (jml <= 1) return null
   return (
-    <div aria-hidden="true" className="shrink-0 flex gap-1.5">
+    <div
+      aria-hidden="true"
+      className="lb-baris-masuk shrink-0 flex gap-1.5"
+      style={{ '--d': '260ms' }}
+    >
       {Array.from({ length: jml }, (_, i) => (
         <div key={i} className="h-0.5 flex-1 rounded-full bg-[var(--c-text)]/10 overflow-hidden">
           {i < index && <div className="h-full w-full bg-[var(--c-text)]/25" />}
@@ -681,6 +711,12 @@ function JamDigital() {
 function Pembungkus({ children, sekolah, jeda, slide }) {
   const tema = useTema()
   const keterangan = [sekolah, slide?.periode].filter(Boolean).join(', ')
+  /* Kunci judul hanya berubah saat isi header benar-benar berganti: pindah
+     pemilihan, status berubah, atau periode berbeda. Polling angka tidak
+     ikut memicu animasi judul. */
+  const kunciJudul = slide
+    ? [slide.id, slide.nama, slide.keadaan, slide.periode, slide.sementara ? 1 : 0].join('|')
+    : 'kosong'
 
   return (
     <div className={`lb-root lb-bg lb-${tema} h-[100dvh] min-h-[30rem] flex flex-col overflow-hidden relative text-[var(--c-text)]`}>
@@ -691,7 +727,7 @@ function Pembungkus({ children, sekolah, jeda, slide }) {
           {/* Satu bilah kaca seperti toolbar macOS: judul di kiri, jam dan
               kontrol tema di kanan, dipisah garis tipis. */}
           <div className="lb-glass rounded-[1.25rem] px-4 sm:px-7 py-3 sm:py-4 flex items-center gap-4 sm:gap-6">
-            <div className="min-w-0 flex-1">
+            <div key={kunciJudul} className="lb-baris-masuk min-w-0 flex-1">
               <div className="flex items-center gap-3 flex-wrap">
                 <h1 className="text-xl sm:text-4xl font-semibold tracking-tight leading-tight truncate">
                   {slide?.nama ?? 'Perolehan Suara'}
@@ -721,8 +757,12 @@ function Pembungkus({ children, sekolah, jeda, slide }) {
         {jeda?.aktif && (
           <div className="max-w-[110rem] mx-auto px-4 sm:px-10 pb-2">
             <div
-              className="lb-glass flex items-center gap-2 rounded-xl px-4 py-2 text-sm sm:text-base font-semibold"
-              style={{ background: 'color-mix(in srgb, var(--c-bahaya) 16%, transparent)' }}
+              key={jeda.alasan ?? ''}
+              className="lb-glass lb-baris-masuk flex items-center gap-2 rounded-xl px-4 py-2 text-sm sm:text-base font-semibold"
+              style={{
+                background: 'color-mix(in srgb, var(--c-bahaya) 16%, transparent)',
+                '--d': '80ms',
+              }}
             >
               <Icon name="pause" className="w-4 h-4 shrink-0" />
               Pemungutan suara dijeda{jeda.alasan ? `: ${jeda.alasan}` : ''}
@@ -763,23 +803,33 @@ function BadanPemilihan({ p }) {
       className="flex-1 min-h-0 w-full grid gap-4 lg:gap-6 grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[minmax(0,1fr)]
         overflow-y-auto lg:overflow-hidden [scrollbar-width:thin]"
     >
-      <div className="lb-glass lb-panel rounded-[1.25rem] p-4 sm:p-6 min-h-0 flex flex-col">
+      <div
+        className="lb-glass lb-panel lb-panel-kiri rounded-[1.25rem] p-4 sm:p-6 min-h-0 flex flex-col"
+        style={{ '--d': '40ms' }}
+      >
         <PanggungPie kandidat={kandidat} total={total} />
 
         {/* Ringkasan gap suara pemimpin — informasi paling dicari orang di layar ini. */}
         {selisih !== null && (
-          <p className="shrink-0 mt-3 text-center text-sm sm:text-base text-[var(--c-text-muted)] tabular-nums">
+          <p
+            className="lb-baris-masuk shrink-0 mt-3 text-center text-sm sm:text-base text-[var(--c-text-muted)] tabular-nums"
+            style={{ '--d': '700ms' }}
+          >
             Unggul <b className="font-semibold text-[var(--c-text)]">{angka(selisih)}</b> suara ({persen(pemimpin.persen - runnerUp.persen)} poin) atas No. {nomorUrut(runnerUp.nomor_urut)}
           </p>
         )}
       </div>
 
-      <section className="lb-glass lb-panel rounded-[1.25rem] p-4 sm:p-6 min-h-0 flex flex-col" aria-label="Peringkat kandidat">
+      <section
+        className="lb-glass lb-panel lb-panel-kanan rounded-[1.25rem] p-4 sm:p-6 min-h-0 flex flex-col"
+        style={{ '--d': '130ms' }}
+        aria-label="Peringkat kandidat"
+      >
         <div className="shrink-0 pb-3 mb-1 flex items-baseline justify-between gap-3 border-b border-[var(--lb-garis)]">
-          <p className="text-sm sm:text-base text-[var(--c-text-muted)]">{kandidat.length} kandidat</p>
-          <p className="text-lg sm:text-2xl font-semibold tabular-nums">
+          {/* <p className="text-sm sm:text-base text-[var(--c-text-muted)]">{kandidat.length} kandidat</p> */}
+          {/* <p className="text-lg sm:text-2xl font-semibold tabular-nums">
             {angka(total)} <span className="text-[var(--c-text-muted)] font-medium text-sm sm:text-base">suara</span>
-          </p>
+          </p> */}
         </div>
 
         {kandidat.length > 0 ? (
@@ -946,8 +996,8 @@ const PanggungPie = memo(function PanggungPie({ kandidat, total }) {
         </DonatMasuk>
       ) : (
         <div
-          className="grid place-items-center rounded-full border-2 border-dashed border-[var(--c-border-strong)] text-[var(--c-text-muted)] text-base text-center px-4"
-          style={{ width: dimensi * 0.9, height: dimensi * 0.9 }}
+          className="lb-baris-masuk grid place-items-center rounded-full border-2 border-dashed border-[var(--c-border-strong)] text-[var(--c-text-muted)] text-base text-center px-4"
+          style={{ width: dimensi * 0.9, height: dimensi * 0.9, '--d': '240ms' }}
         >
           Belum ada suara masuk
         </div>
@@ -968,7 +1018,9 @@ function BarisKandidat({ k, total, urutan, juara }) {
   const outdoor = tema === 'outdoor'
   const lebar = total > 0 ? (k.suara / total) * 100 : 0
   const warna = warnaKandidat(k.nomor_urut)
-  const tunda = 200 + urutan * 80
+  /* Baris menyusul panel kanan (130ms); bilah baru tumbuh setelah barisnya
+     sempat terbaca. */
+  const tunda = 430 + urutan * 70
 
   return (
     <li
@@ -976,7 +1028,7 @@ function BarisKandidat({ k, total, urutan, juara }) {
         juara ? 'rounded-xl border-transparent' : 'border-[var(--lb-garis)]'
       }`}
       style={{
-        '--d': `${100 + urutan * 60}ms`,
+        '--d': `${240 + urutan * 65}ms`,
         ...(juara
           ? {
               background: warnaKandidatHal(k.nomor_urut, outdoor ? 0.16 : 0.1),

@@ -35,7 +35,7 @@ class ApiPemilihSesi
             $request->session()->regenerateToken();
 
             return response()->json([
-                'pesan' => 'Sesi berakhir karena tidak ada aktivitas. Silakan login kembali.',
+                'pesan' => 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.',
                 'kode'  => 'sesi_habis',
             ], 401);
         }

@@ -106,7 +106,7 @@ final class SesiPengguna
             if (self::pemilihIdle($request)) {
                 self::putuskanKeluar($request);
                 $pemilih = null;
-                $pesan = 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan login kembali.';
+                $pesan = 'Sesi Anda berakhir karena tidak ada aktivitas. Silakan masuk kembali.';
             }
         }
 
